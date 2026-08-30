@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photobooth — say cheese!</title>
+<title>MemoBooth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,8 +15,8 @@
     --paper:#FBF4E8;
     --beige:#E4D3BF;
     --accent:#B8896A;
-    --shadow: 0 18px 40px rgba(63,48,38,0.18);
-    --radius: 18px;
+    --shadow: 0 20px 44px rgba(63,48,38,0.2);
+    --radius: 20px;
   }
 
   *{ box-sizing:border-box; }
@@ -46,17 +46,12 @@
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:24px 24px 4px;
+    padding:22px 24px 2px;
   }
   .logo{ font-family:'Fraunces', serif; font-weight:600; font-size:1.1rem; display:flex; align-items:center; gap:8px; }
   .tagline{ font-size:0.8rem; color:var(--brown); font-style:italic; }
 
-  .intro{ text-align:center; padding:14px 24px 4px; max-width:480px; }
-  .eyebrow{ font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); font-weight:700; }
-  .intro h1{ font-size:1.9rem; font-weight:600; line-height:1.2; margin-top:6px; }
-  .intro p{ margin-top:8px; color:var(--brown); font-size:0.92rem; }
-
-  main{ width:100%; max-width:440px; padding:16px 20px 40px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  main{ width:100%; max-width:400px; padding:10px 20px 40px; display:flex; flex-direction:column; align-items:center; gap:16px; }
 
   .mode-selector{
     display:flex;
@@ -65,7 +60,7 @@
     padding:4px;
     gap:4px;
     width:100%;
-    max-width:360px;
+    max-width:340px;
   }
   .mode-btn{
     flex:1;
@@ -75,7 +70,7 @@
     border-radius:999px;
     font-family:'DM Sans', sans-serif;
     font-weight:700;
-    font-size:0.78rem;
+    font-size:0.76rem;
     color:var(--brown);
     cursor:pointer;
     transition:background 0.15s ease, color 0.15s ease;
@@ -129,59 +124,47 @@
   .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none; }
 
-  .booth{
-    width:100%;
-    background:var(--paper);
-    border-radius: var(--radius);
-    padding:18px 18px 20px;
-    box-shadow:var(--shadow);
-    border:1px solid rgba(107,79,58,0.1);
-    position:relative;
-    transform:rotate(-0.5deg);
-  }
-  .booth::before{
-    content:'';
-    position:absolute;
-    inset:6px;
-    border:1px dashed rgba(107,79,58,0.18);
-    border-radius:calc(var(--radius) - 6px);
-    pointer-events:none;
-  }
-
-  .booth-head{ text-align:center; margin-bottom:12px; }
-  .booth-head .booth-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; }
-  .booth-head .booth-sub{
-    font-size:0.66rem;
+  .booth-title-row{ text-align:center; }
+  .booth-title-row .booth-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem; }
+  .booth-title-row .booth-sub{
+    font-size:0.68rem;
     letter-spacing:0.09em;
     text-transform:uppercase;
     color:var(--accent);
     font-weight:700;
     margin-top:3px;
   }
-  .booth-head .progress{
-    margin-top:6px;
+
+  .hero-wrap{
+    width:100%;
+    background:var(--paper);
+    border-radius: var(--radius);
+    padding:14px 14px 16px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(107,79,58,0.1);
+    position:relative;
+  }
+  .hero-wrap::before{
+    content:'';
+    position:absolute;
+    inset:6px;
+    border:1px dashed rgba(107,79,58,0.16);
+    border-radius:calc(var(--radius) - 6px);
+    pointer-events:none;
+  }
+
+  .progress{
+    text-align:center;
     font-size:0.76rem;
     font-weight:700;
     color:var(--brown);
     letter-spacing:0.05em;
+    margin-bottom:8px;
   }
 
-  .single-frame{
+  .hero-frame{
     background:var(--cream);
-    border-radius:10px;
-    padding:8px;
-    border:1px solid rgba(107,79,58,0.1);
-  }
-  .single-frame .slot{
-    aspect-ratio: 4/3;
-  }
-
-  .strip{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    background:var(--cream);
-    border-radius:10px;
+    border-radius:12px;
     padding:8px;
     border:1px solid rgba(107,79,58,0.1);
   }
@@ -189,32 +172,22 @@
   .slot{
     position:relative;
     width:100%;
-    aspect-ratio: 4/3;
+    aspect-ratio: 3/4;
     background:var(--beige);
-    border-radius:8px;
+    border-radius:9px;
     overflow:hidden;
     display:flex;
     align-items:center;
     justify-content:center;
-  }
-  .slot.empty{
-    background:repeating-linear-gradient(135deg, rgba(107,79,58,0.05), rgba(107,79,58,0.05) 8px, transparent 8px, transparent 16px);
-  }
-  .slot.empty .slot-hint{
-    font-size:0.66rem;
-    color:var(--accent);
-    font-weight:700;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
   }
   .slot video, .slot img{
     width:100%;
     height:100%;
     object-fit:cover;
     display:block;
-    transform:scaleX(-1);
+    transform:none;
   }
-  .slot img{ transform:none; }
+  .slot video.mirrored{ transform:scaleX(-1); }
   .slot.developing img{ animation: develop 0.6s ease forwards; }
   @keyframes develop{
     0%{ opacity:0; transform:scale(0.9); filter:blur(4px) brightness(1.4); }
@@ -223,12 +196,12 @@
   }
   .slot .cam-tag{
     position:absolute;
-    top:8px;
-    left:8px;
+    top:10px;
+    left:10px;
     background:rgba(255,249,240,0.85);
-    padding:4px 9px;
+    padding:5px 10px;
     border-radius:999px;
-    font-size:0.6rem;
+    font-size:0.64rem;
     font-weight:700;
     display:flex;
     align-items:center;
@@ -250,7 +223,7 @@
     position:absolute; inset:0;
     display:flex; align-items:center; justify-content:center;
     font-family:'Fraunces', serif;
-    font-size:3rem;
+    font-size:3.2rem;
     color:var(--cream);
     text-shadow:0 4px 18px rgba(0,0,0,0.4);
     z-index:4;
@@ -262,6 +235,28 @@
     30%{ transform:scale(1.15); opacity:1; }
     100%{ transform:scale(1); opacity:0; }
   }
+
+  .filmstrip{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+  }
+  .thumb{
+    flex:1;
+    aspect-ratio: 3/4;
+    border-radius:6px;
+    overflow:hidden;
+    background:repeating-linear-gradient(135deg, rgba(107,79,58,0.06), rgba(107,79,58,0.06) 6px, transparent 6px, transparent 12px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid rgba(107,79,58,0.12);
+  }
+  .thumb.filled{ background:var(--beige); border-style:solid; }
+  .thumb.current{ border-color:var(--brown); border-width:2px; }
+  .thumb img{ width:100%; height:100%; object-fit:cover; display:block; animation:thumbIn 0.4s ease; }
+  @keyframes thumbIn{ from{ opacity:0; transform:scale(0.85); } to{ opacity:1; transform:scale(1); } }
+  .thumb-dot{ font-size:0.85rem; color:var(--accent); }
 
   .strip-footer{
     text-align:center;
@@ -288,7 +283,7 @@
     border:2px solid transparent;
     border-radius:999px;
     padding:6px 13px;
-    font-size:0.74rem;
+    font-size:0.72rem;
     font-weight:600;
     color:var(--dark-brown);
     cursor:pointer;
@@ -305,7 +300,7 @@
     color:var(--dark-brown);
     padding:5px 14px;
     border-radius:999px;
-    font-size:0.74rem;
+    font-size:0.72rem;
     font-weight:600;
     cursor:pointer;
     transition:background 0.15s ease;
@@ -316,8 +311,8 @@
   .controls{ display:flex; align-items:center; justify-content:center; gap:22px; }
 
   .shutter{
-    width:66px;
-    height:66px;
+    width:68px;
+    height:68px;
     border-radius:50%;
     background:var(--cream);
     border:4px solid var(--brown);
@@ -331,7 +326,7 @@
   .shutter:hover{ transform:scale(1.06); }
   .shutter:active, .shutter.pressed{ transform:scale(0.92); }
   .shutter:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .shutter-inner{ width:46px; height:46px; border-radius:50%; background:var(--brown); }
+  .shutter-inner{ width:48px; height:48px; border-radius:50%; background:var(--brown); }
 
   .side-btn{
     background:none;
@@ -342,22 +337,22 @@
     align-items:center;
     gap:4px;
     color:var(--brown);
-    font-size:0.68rem;
+    font-size:0.66rem;
     font-weight:600;
   }
   .side-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:8px; }
   .side-btn .circle{
-    width:40px; height:40px; border-radius:50%;
+    width:38px; height:38px; border-radius:50%;
     background:var(--beige);
     display:flex; align-items:center; justify-content:center;
-    font-size:1rem;
+    font-size:0.95rem;
     transition:background 0.15s ease;
   }
   .side-btn:hover .circle{ background:#dcc8ae; }
 
-  .microcopy{ text-align:center; font-size:0.85rem; color:var(--accent); font-style:italic; min-height:1.1em; }
+  .microcopy{ text-align:center; font-size:0.82rem; color:var(--accent); font-style:italic; min-height:1.1em; }
 
-  .privacy-note{ font-size:0.72rem; color:var(--brown); text-align:center; opacity:0.7; }
+  .privacy-note{ font-size:0.7rem; color:var(--brown); text-align:center; opacity:0.7; }
 
   .reveal{ display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; width:100%; }
   .reveal-title{ font-size:1.05rem; color:var(--dark-brown); }
@@ -368,7 +363,7 @@
     border-radius:12px;
     padding:14px 14px 22px;
     box-shadow:var(--shadow);
-    max-width:300px;
+    max-width:280px;
     width:100%;
     transform:rotate(-0.8deg);
   }
@@ -386,60 +381,63 @@
   .hidden{ display:none !important; }
 
   @media (max-width:420px){
-    main{ padding:14px 16px; }
+    main{ padding:8px 16px 32px; }
     .shutter{ width:60px; height:60px; }
     .shutter-inner{ width:40px; height:40px; }
+  }
+
+  @media (max-width:640px){
+    .hero-wrap{
+      position:sticky;
+      top:0;
+      z-index:5;
+      max-height:58vh;
+      overflow-y:auto;
+    }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">📸 <span>MemoBooth</span></div>
+  <div class="logo">📸 <span>Photobooth</span></div>
+  <div class="tagline">say cheese! :)</div>
 </header>
-
-<div class="intro">
-  <div class="eyebrow">MemoBooth</div>
-  <h1>Let's take some pictures.</h1>
-  <p>Pick the filter you like, pose dramatically, and hit the button.</p>
-</div>
 
 <main>
 
   <div class="mode-selector">
     <button class="mode-btn active" id="singleModeBtn" data-mode="single">Single Photo</button>
-    <button class="mode-btn" id="stripModeBtn" data-mode="strip">PhotoBooth Mode</button>
+    <button class="mode-btn" id="stripModeBtn" data-mode="strip">4-Shot Strip</button>
   </div>
 
   <div id="gate" class="gate-card">
     <div class="icon">☕📸</div>
-    <h2>Ready for your close-up? Say Cheese!</h2>
+    <h2>Ready for your close-up?</h2>
     <p>Allow camera access and let's make a picture. Your photos stay on your device.</p>
     <button id="startBtn" class="btn btn-primary">Turn on camera</button>
   </div>
 
   <div id="errorBox" class="error-box hidden" role="alert">
-    <p id="errorText">Oops — I can't see your camera yet. Please Turn On Your Camera.</p>
+    <p id="errorText">Oops — I can't see your camera yet.</p>
     <button id="retryBtn" class="btn btn-secondary" style="margin-top:10px;">Try again</button>
   </div>
 
-  <div id="sessionView" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:16px;">
+  <div id="sessionView" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
 
-    <div class="booth">
-      <div class="booth-head" id="singleHead">
+    <div class="hero-wrap">
+      <div class="booth-title-row">
         <div class="booth-title">MEMOBOOTH</div>
-        <div class="booth-sub">one good shot</div>
-      </div>
-      <div class="booth-head hidden" id="stripHead">
-        <div class="booth-title">MEMOBOOTH</div>
-        <div class="booth-sub">4 shots · 1 little memory</div>
-        <div class="progress" id="progressLabel">01 / 04</div>
+        <div class="booth-sub" id="modeSubLabel">one good shot</div>
       </div>
 
-      <div class="single-frame" id="singleFrame">
-        <div class="slot" id="singleSlot"></div>
+      <div class="progress hidden" id="progressLabel">SHOT 1 / 4</div>
+
+      <div class="hero-frame">
+        <div class="slot" id="heroSlot"></div>
       </div>
-      <div class="strip hidden" id="strip"></div>
+
+      <div class="filmstrip hidden" id="filmstrip"></div>
 
       <div class="strip-footer">MEMOBOOTH</div>
     </div>
@@ -485,7 +483,7 @@
   </div>
 
   <div id="revealView" class="hidden reveal">
-    <img id="finalStripImg" alt="Your finished photo strip" style="max-width:260px; border-radius:8px; box-shadow:var(--shadow);">
+    <img id="finalStripImg" alt="Your finished photo strip" style="max-width:240px; border-radius:8px; box-shadow:var(--shadow);">
     <div class="reveal-title">Your photo strip is ready ♡</div>
     <div class="reveal-actions">
       <button class="btn btn-primary" id="downloadStripBtn">Download strip</button>
@@ -513,12 +511,10 @@
   const retryBtn = document.getElementById('retryBtn');
   const shutterBtn = document.getElementById('shutterBtn');
   const flipBtn = document.getElementById('flipBtn');
-  const singleHead = document.getElementById('singleHead');
-  const stripHead = document.getElementById('stripHead');
-  const singleFrame = document.getElementById('singleFrame');
-  const singleSlot = document.getElementById('singleSlot');
-  const strip = document.getElementById('strip');
+  const modeSubLabel = document.getElementById('modeSubLabel');
   const progressLabel = document.getElementById('progressLabel');
+  const heroSlot = document.getElementById('heroSlot');
+  const filmstrip = document.getElementById('filmstrip');
   const microcopy = document.getElementById('microcopy');
   const filtersRow = document.getElementById('filtersRow');
   const timerRow = document.getElementById('timerRow');
@@ -580,38 +576,8 @@
     });
   });
 
-  function setMode(newMode){
-    mode = newMode;
-    singleModeBtn.classList.toggle('active', mode === 'single');
-    stripModeBtn.classList.toggle('active', mode === 'strip');
-    singleHead.classList.toggle('hidden', mode !== 'single');
-    stripHead.classList.toggle('hidden', mode !== 'strip');
-    singleFrame.classList.toggle('hidden', mode !== 'single');
-    strip.classList.toggle('hidden', mode !== 'strip');
-    singleResultView.classList.add('hidden');
-    revealView.classList.add('hidden');
-    if(currentStream){
-      resetSession();
-    }
-  }
-
-  singleModeBtn.addEventListener('click', () => setMode('single'));
-  stripModeBtn.addEventListener('click', () => setMode('strip'));
-
-  function buildStripSlots(){
-    strip.innerHTML = '';
-    for(let i = 0; i < SHOTS; i++){
-      const slot = document.createElement('div');
-      slot.className = 'slot empty';
-      slot.dataset.index = i;
-      slot.innerHTML = '<span class="slot-hint">EMPTY</span>';
-      strip.appendChild(slot);
-    }
-  }
-
-  function mountCameraIn(slotEl){
-    slotEl.classList.remove('empty');
-    slotEl.innerHTML = '';
+  function mountCameraInHero(){
+    heroSlot.innerHTML = '';
     const tag = document.createElement('div');
     tag.className = 'cam-tag';
     tag.innerHTML = '<span class="dot"></span> LIVE';
@@ -622,32 +588,60 @@
     cd.className = 'countdown hidden';
     cd.setAttribute('data-countdown', '1');
     cd.setAttribute('aria-live', 'polite');
-    slotEl.appendChild(video);
-    slotEl.appendChild(fl);
-    slotEl.appendChild(cd);
-    slotEl.appendChild(tag);
+    heroSlot.appendChild(video);
+    heroSlot.appendChild(fl);
+    heroSlot.appendChild(cd);
+    heroSlot.appendChild(tag);
     video.style.filter = selectedFilter.css;
+    video.classList.toggle('mirrored', facingMode === 'user');
   }
 
-  function activeSlotEl(){
-    return mode === 'single' ? singleSlot : strip.children[shotsTaken];
+  function buildFilmstrip(){
+    filmstrip.innerHTML = '';
+    for(let i = 0; i < SHOTS; i++){
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      thumb.dataset.index = i;
+      thumb.innerHTML = '<span class="thumb-dot">·</span>';
+      filmstrip.appendChild(thumb);
+    }
+  }
+
+  function markCurrentThumb(){
+    Array.from(filmstrip.children).forEach((t, i) => {
+      t.classList.toggle('current', i === shotsTaken);
+    });
   }
 
   function updateProgress(){
     const shown = Math.min(shotsTaken + 1, SHOTS);
-    progressLabel.textContent = String(shown).padStart(2, '0') + ' / 0' + SHOTS;
+    progressLabel.textContent = 'SHOT ' + shown + ' / ' + SHOTS;
   }
+
+  function setMode(newMode){
+    mode = newMode;
+    singleModeBtn.classList.toggle('active', mode === 'single');
+    stripModeBtn.classList.toggle('active', mode === 'strip');
+    modeSubLabel.textContent = mode === 'single' ? 'one good shot' : '4 shots · 1 little memory';
+    progressLabel.classList.toggle('hidden', mode !== 'strip');
+    filmstrip.classList.toggle('hidden', mode !== 'strip');
+    singleResultView.classList.add('hidden');
+    revealView.classList.add('hidden');
+    if(currentStream){
+      resetSession();
+    }
+  }
+
+  singleModeBtn.addEventListener('click', () => setMode('single'));
+  stripModeBtn.addEventListener('click', () => setMode('strip'));
 
   function resetSession(){
     shotsTaken = 0;
     photoDataUrls = [];
-    if(mode === 'single'){
-      singleSlot.classList.add('empty');
-      singleSlot.innerHTML = '<span class="slot-hint">EMPTY</span>';
-      mountCameraIn(singleSlot);
-    }else{
-      buildStripSlots();
-      mountCameraIn(strip.children[0]);
+    mountCameraInHero();
+    if(mode === 'strip'){
+      buildFilmstrip();
+      markCurrentThumb();
       updateProgress();
     }
   }
@@ -706,8 +700,10 @@
     captureCanvas.height = h;
     const ctx = captureCanvas.getContext('2d');
     ctx.filter = selectedFilter.css;
-    ctx.translate(w, 0);
-    ctx.scale(-1, 1);
+    if(facingMode === 'user'){
+      ctx.translate(w, 0);
+      ctx.scale(-1, 1);
+    }
     ctx.drawImage(video, 0, 0, w, h);
     return captureCanvas.toDataURL('image/jpeg', 0.92);
   }
@@ -721,8 +717,7 @@
     if(isCapturing) return;
     isCapturing = true;
     pressShutterVisual();
-    const slotEl = activeSlotEl();
-    const flash = slotEl.querySelector('[data-flash]');
+    const flash = heroSlot.querySelector('[data-flash]');
     flash.classList.remove('go');
     void flash.offsetWidth;
     flash.classList.add('go');
@@ -732,42 +727,40 @@
       microcopy.textContent = lines[Math.floor(Math.random()*lines.length)];
 
       if(mode === 'single'){
-        const img = document.createElement('img');
-        img.src = dataUrl;
-        img.alt = 'Captured photo';
-        slotEl.innerHTML = '';
-        slotEl.classList.add('developing');
-        slotEl.appendChild(img);
+        heroSlot.classList.add('developing');
         setTimeout(() => {
           singlePhotoImg.src = dataUrl;
           sessionView.classList.add('hidden');
           singleResultView.classList.remove('hidden');
+          heroSlot.classList.remove('developing');
           isCapturing = false;
-        }, 500);
+        }, 350);
       }else{
         photoDataUrls.push(dataUrl);
+        const thumb = filmstrip.children[shotsTaken];
+        thumb.classList.add('filled');
+        thumb.innerHTML = '';
         const img = document.createElement('img');
         img.src = dataUrl;
-        img.alt = 'Photo ' + (shotsTaken + 1);
-        slotEl.innerHTML = '';
-        slotEl.classList.add('developing');
-        slotEl.appendChild(img);
+        img.alt = 'Shot ' + (shotsTaken + 1);
+        thumb.appendChild(img);
+
         shotsTaken += 1;
+
         if(shotsTaken < SHOTS){
-          mountCameraIn(strip.children[shotsTaken]);
+          markCurrentThumb();
           updateProgress();
           isCapturing = false;
         }else{
           updateProgress();
-          setTimeout(() => { finishStrip(); }, 700);
+          setTimeout(() => { finishStrip(); }, 500);
         }
       }
     }, 160);
   }
 
   function runCountdown(seconds, cb){
-    const slotEl = activeSlotEl();
-    const cd = slotEl.querySelector('[data-countdown]');
+    const cd = heroSlot.querySelector('[data-countdown]');
     shutterBtn.disabled = true;
     cd.classList.remove('hidden');
     let n = seconds;
@@ -802,12 +795,12 @@
 
   function buildStripComposite(){
     return new Promise((resolve) => {
-      const slotW = 480;
-      const slotH = 360;
+      const slotW = 420;
+      const slotH = 560;
       const gap = 14;
-      const pad = 34;
+      const pad = 30;
       const footerH = 56;
-      const headerH = 46;
+      const headerH = 44;
       const totalW = slotW + pad * 2;
       const totalH = headerH + (slotH * SHOTS) + (gap * (SHOTS - 1)) + footerH + pad;
 
